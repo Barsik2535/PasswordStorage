@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="PasswordStorage.AppView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PasswordStorage"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid Background="#F5F7FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка кабинета сотрудника -->
+        <Border Grid.Row="0" Background="#3F51B5" Padding="25,0">
+            <Grid VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Корпоративный блокнот доступов | " Foreground="#C5CAE9" FontSize="18" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="WelcomeTextBlock" Text="Сотрудник" Foreground="White" FontWeight="Bold" FontSize="18" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Кнопка выхода -->
+                <Border Background="#5C6BC0" CornerRadius="8" Height="38" Width="110"
+                        HorizontalAlignment="Right" Cursor="Hand"
+                        MouseLeftButtonUp="Logout_Click">
+                    <TextBlock Text="Выйти" Foreground="White" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Основная область: список выданных паролей -->
+        <Grid Grid.Row="1" Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Ваши учетные записи для работы:" 
+                       FontSize="20" FontWeight="SemiBold" Foreground="#37474F" Margin="0,0,0,15"/>
+
+            <!-- Заглушка, если паролей еще нет -->
+            <TextBlock x:Name="EmptyStateText" Grid.Row="1"
+                       Text="Сисадмин еще не выдал вам корпоративные доступы."
+                       FontSize="16" Foreground="#90A4AE"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="Collapsed"/>
+
+            <!-- Прокручиваемый контейнер для карточек, которые создаст C# -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="PasswordsContainer"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

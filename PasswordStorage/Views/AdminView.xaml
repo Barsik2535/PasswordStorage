@@ -1,0 +1,142 @@
+﻿<UserControl x:Class="PasswordStorage.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PasswordStorage"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid Background="#F4F6F9">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ: СОТРУДНИКИ -->
+        <Border Grid.Column="0" Background="White" Margin="20" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#B0BEC5" BlurRadius="10" Opacity="0.3" ShadowDepth="2"/>
+            </Border.Effect>
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Сотрудники" FontSize="24" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,15"/>
+
+          
+                <ListBox x:Name="UsersListBox" Grid.Row="1" 
+                         SelectionChanged="UsersListBox_SelectionChanged"
+                         BorderThickness="0" Background="Transparent"
+                         FontSize="16"/>
+
+                <StackPanel Grid.Row="2" Margin="0,15,0,0">
+                    <Separator Margin="0,0,0,10"/>
+                    <TextBlock Text="Сброс мастер-пароля сотрудника" FontWeight="Bold" FontSize="14" Foreground="#37474F" Margin="0,0,0,8"/>
+                    <TextBox x:Name="NewMasterPasswordTextBox" Height="36" FontSize="14" Padding="6" 
+                             VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                    <Border Background="#D32F2F" CornerRadius="8" Height="40" Cursor="Hand"
+                            MouseLeftButtonUp="ResetPassword_Click" Margin="0,0,0,8">
+                        <TextBlock Text="Задать новый мастер-пароль" Foreground="White" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <Border Background="#78909C" CornerRadius="8" Height="36" Cursor="Hand"
+                            MouseLeftButtonUp="Logout_Click">
+                        <TextBlock Text="Выйти" Foreground="White" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        
+        <Border Grid.Column="1" Background="White" Margin="0,20,20,20" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#B0BEC5" BlurRadius="10" Opacity="0.3" ShadowDepth="2"/>
+            </Border.Effect>
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                    <TextBlock x:Name="SelectedUserTitle" Text="Выберите сотрудника" FontSize="24" FontWeight="Bold" Foreground="#1A237E"/>
+                    <TextBlock Text="Нажмите на строку в таблице, чтобы отредактировать или удалить доступ" FontSize="13" Foreground="#78909C"/>
+                </StackPanel>
+
+                
+                <DataGrid x:Name="PasswordsDataGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" IsReadOnly="True" BorderThickness="1" BorderBrush="#CFD8DC"
+                          HeadersVisibility="Column" Background="White" RowHeight="36"
+                          SelectionChanged="PasswordsDataGrid_SelectionChanged"/>
+
+                <Border Grid.Row="2" Background="#ECEFF1" CornerRadius="10" Margin="0,15,0,0" Padding="15">
+                    <StackPanel>
+                        <TextBlock x:Name="FormTitle" Text="Выдать доступ к новому сервису" FontWeight="Bold" FontSize="15" Foreground="#263238" Margin="0,0,0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Сервис (1С, Почта, VPN)" FontSize="12" Foreground="#546E7A"/>
+                                <TextBox x:Name="NewServiceTextBox" Height="34" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Логин сотрудника" FontSize="12" Foreground="#546E7A"/>
+                                <TextBox x:Name="NewLoginTextBox" Height="34" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Пароль от сервиса" FontSize="12" Foreground="#546E7A"/>
+                                <TextBox x:Name="NewPasswordTextBox" Height="34" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,10,0,12">
+                            <TextBlock Text="Примечание (URL, внутренний IP или инструкция)" FontSize="12" Foreground="#546E7A"/>
+                            <TextBox x:Name="NewDescriptionTextBox" Height="34" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <!-- Удаление выбранной записи -->
+                            <Border x:Name="DeleteButton" Background="#D32F2F" CornerRadius="8" Height="42" Width="130" 
+                                    Cursor="Hand" Margin="0,0,10,0" Visibility="Collapsed"
+                                    MouseLeftButtonUp="DeletePassword_Click">
+                                <TextBlock Text="Удалить" Foreground="White" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Сброс режима редактирования -->
+                            <Border x:Name="CancelEditButton" Background="#90A4AE" CornerRadius="8" Height="42" Width="130" 
+                                    Cursor="Hand" Margin="0,0,10,0" Visibility="Collapsed"
+                                    MouseLeftButtonUp="CancelEdit_Click">
+                                <TextBlock Text="Отмена" Foreground="White" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Сохранить / Обновить -->
+                            <Border x:Name="SaveButton" Background="#3F51B5" CornerRadius="8" Height="42" Width="220" 
+                                    Cursor="Hand" MouseLeftButtonUp="SavePassword_Click" 
+                                    local:ButtonHelper.IsAnimated="True">
+                                <TextBlock x:Name="SaveButtonText" Text="Выдать пароль" Foreground="White" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
